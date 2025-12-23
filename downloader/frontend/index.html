@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Video Downloader (Demo)</h2>
+
+<input id="url" placeholder="Paste TikTok URL">
+<button onclick="download()">Download</button>
+
+<p id="status"></p>
+
+<script>
+async function download() {
+  document.getElementById("status").innerText = "Memproses...";
+  const res = await fetch("http://IP_SERVER:3000/download", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url: url.value })
+  });
+
+  const data = await res.json();
+  window.open(data.link, "_blank");
+}
+</script>
+</body>
+</html>
